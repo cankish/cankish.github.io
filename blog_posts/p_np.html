@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey=pt-6f7f3e8b8d9c4e5a"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async 
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankish Chandresh| Research & Academic Blog</title>
+    <style>
+        /* CSS Variables for a clean, academic color palette */
+        :root {
+            --primary-color: #2c3e50; /* Dark slate */
+            --accent-color: #2980b9; /* Academic blue */
+            --text-main: #333333;
+            --text-light: #7f8c8d;
+            --bg-main: #fcfcfc;
+            --bg-secondary: #f4f6f7;
+            --border-color: #e0e6ed;
+        }
+
+        /* Basic Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif; /* Serif font for long-form reading */
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+        }
+
+        h1, h2, h3, h4, .nav-links a {
+            font-family: 'Helvetica Neue', Arial, sans-serif; /* Sans-serif for headers/UI */
+            color: var(--primary-color);
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* Layout Structure */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-secondary);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        /* Blog Post Feed */
+        .blog-post {
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .blog-post h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .blog-post p {
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 2px;
+        }
+
+        .read-more:hover {
+            text-decoration: none;
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* Sidebar */
+        .sidebar-widget {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .sidebar-widget h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-widget p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .tag-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-list li a {
+            background: var(--bg-secondary);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--primary-color);
+        }
+
+        .tag-list li a:hover {
+            background: var(--border-color);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #a9cce3;
+            margin: 0 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<article class="blog-post">
+    <div class="post-meta">March 06, 2026</div>
+    <h3>P vs NP: A Probabilistic Take</h3>
+    
+    In Progress
+
+    <div class="upvote-container" style="margin: 20px 0;">
+    <div 
+        data-lyket-type="updown" 
+        data-lyket-namespace="academic-blog" 
+        data-lyket-id="protein-transformer-post-2026"
+        data-lyket-template="twitter"
+    ></div>
+    <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 5px;">
+        Click to upvote this research note.
+    </p>
+</div>
+    
+</article>
+
+</body>
+</html>

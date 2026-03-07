@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async 
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankish Chandresh| Research & Academic Blog</title>
+    <style>
+        /* CSS Variables for a clean, academic color palette */
+        :root {
+            --primary-color: #2c3e50; /* Dark slate */
+            --accent-color: #2980b9; /* Academic blue */
+            --text-main: #333333;
+            --text-light: #7f8c8d;
+            --bg-main: #fcfcfc;
+            --bg-secondary: #f4f6f7;
+            --border-color: #e0e6ed;
+        }
+
+        /* Basic Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif; /* Serif font for long-form reading */
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+        }
+
+        h1, h2, h3, h4, .nav-links a {
+            font-family: 'Helvetica Neue', Arial, sans-serif; /* Sans-serif for headers/UI */
+            color: var(--primary-color);
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* Layout Structure */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-secondary);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        /* Blog Post Feed */
+        .blog-post {
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .blog-post h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        /*.blog-post p {
+            margin-bottom: 20px;
+        }*/
+
+        .read-more {
+            display: inline-block;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 2px;
+        }
+
+        .read-more:hover {
+            text-decoration: none;
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* Sidebar */
+        .sidebar-widget {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .sidebar-widget h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-widget p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .tag-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-list li a {
+            background: var(--bg-secondary);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--primary-color);
+        }
+
+        .tag-list li a:hover {
+            background: var(--border-color);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #a9cce3;
+            margin: 0 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Ankish Chandresh</h1>
+                <p>Master of Science by Research @ IITBombay</p>
+            </div>
+  <!--           <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#cv">CV</a></li>
+            </ul> -->
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Pieces about Logic, Sets, Algebra and Geometry as applied to Deep Learning</h2>
+            <p>Here I share my intutions.</p>
+        </div>
+    </section>
+
+    <main class="container main-grid">
+        <section class="blog-feed">
+            <article class="blog-post">
+                <div class="post-meta">March 06, 2026</div>
+                <h3><a href="#">Nothingness makes Everything: A curious case of Empty Set</a></h3>
+                <p> </p>
+
+                <a href="blog_posts/infinite_coin_toss.html" class="read-more">Read Full Post &rarr;</a>
+            </article>
+        </section>
+        <section class="blog-feed">
+            <article class="blog-post">
+                <div class="post-meta">March 06, 2026</div>
+                <h3><a href="#">P vs NP: A Probabilistic Take</a></h3>
+                <p> Almost all deep learning relies on probability theory and information theory, and probability theory is a special case of measure theory and information can be quantified by Kolmogorov Complexity or Shannon's Entropy. An important concept that lies at the heart of Computability and Measure Theory is that of Countable and Uncountable sets(a countable set has measure zero while an uncountable set has non-zero measure on it) this reveals a deep connection between probabilities and computation. I Independently developed a measure-theoretic interpretation of P vs NP and nondeterministic algorithms in 2020–21. While self-studying measure-theoretic probability, I derived a novel connection: expected depth of optimal binary search trees over a set/event with some probability measure is quantified by log(probability_measure_on_the_event) which lower-bounds non-deterministic computation time(the log function gives the number of decisions we need to make to arrive at a correct leaf but doesn't specify how to reach(what decisions it has to make along the way) the correct leaf node this is the essence of non-deterministic algorithms which relies on a "lucky" model and always takes the right decision - present day progress says luck can't be engineered hence P != NP), and uniform measures(no structure) over subsets explain why brute force search is unavoidable for NP-hard problems. These ideas were later validated when I formally studied algorithms. </p>
+
+                <a href="blog_posts/p_np.html" class="read-more">Read Full Post &rarr;</a>
+            </article>
+        </section>
+
+
+        <section class="blog-feed">
+        <article class="blog-post">
+            <div class="post-meta">March 06, 2026</div>
+            <h3><a href="#">Elements of Riemannian Optimization</a></h3>
+            <p> Manifolds are objects that are generlaisations of a concept of a space. A Riemannian Manifold is a smooth Covariant symmetric 2 - tensor field that is positive definite at each point on the manifolds. In other terms it is a manifold equipped with smoothly varying inner product at each point on the manifold. Optimization on Riemannian Manifolds have deep and immense applications. An important application is optimization over matrix manifolds </p>
+            <a href="blog_posts/riemannian_opt.html" class="read-more">Read Full Post &rarr;</a>
+        </article>
+        </section>
+
+        <section class="blog-feed">
+            <article class="blog-post">
+                <div class="post-meta">March 06, 2026</div>
+                <h3><a href="#">Optimization On Quotient Manifolds</a></h3>
+                <p>Concept of equivalence class and relation comes up in all of mathematics and physics for instance in tensor products in quantum theory or constrcution of rational numbers from integers. A manifold of equivalence classes is an abstract object called a Quotient Manifold. However, often in optimization and deep learning applications either the objective function or the data or the deep architecture have certain symmetries with respect to (typically) a group action. Hence Quotient manifolds are of great interest and developing algorithms and techniques that exploit this symmetry is an active area of research. In optimization over manifolds we can construct Quotient Manifolds out of a "bigger" manifold by projecting elements of this "bigger" manifold to equivalence classes which form elements of this Quotient Manifold. Challenge is then how to perform computations on a computer to devise an (iterative) optimization algorithm on this abstarct Quotient Manifold. How to even represent elements of this space? Turns out the answer is rather simple, we make use of this "bigger" manifold to simulate optimization over this Quotient Manifold. </p>
+                <a href="blog_posts/quotient_geometry.html" class="read-more">Read Full Post &rarr;</a>
+            </article>
+        </section>
+
+
+
+    </main>
+
+</body>
+</html>
