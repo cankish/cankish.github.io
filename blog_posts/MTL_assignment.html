@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://unpkg.com/@lyket/widget@latest/dist/lyket.js?apiKey=pt-6f7f3e8b8d9c4e5a"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async 
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankish Chandresh | Research &amp; Academic Blog</title>
+    <style>
+        /* CSS Variables for a clean, academic color palette */
+        :root {
+            --primary-color: #2c3e50; /* Dark slate */
+            --accent-color: #2980b9; /* Academic blue */
+            --text-main: #333333;
+            --text-light: #7f8c8d;
+            --bg-main: #fcfcfc;
+            --bg-secondary: #f4f6f7;
+            --border-color: #e0e6ed;
+        }
+
+        /* Basic Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif; /* Serif font for long-form reading */
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+        }
+
+        h1, h2, h3, h4, .nav-links a {
+            font-family: 'Helvetica Neue', Arial, sans-serif; /* Sans-serif for headers/UI */
+            color: var(--primary-color);
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* Layout Structure */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-secondary);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        /* Blog Post Feed */
+        .blog-post {
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .blog-post h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .blog-post p {
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 2px;
+        }
+
+        .read-more:hover {
+            text-decoration: none;
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* Sidebar */
+        .sidebar-widget {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .sidebar-widget h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-widget p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .tag-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-list li a {
+            background: var(--bg-secondary);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--primary-color);
+        }
+
+        .tag-list li a:hover {
+            background: var(--border-color);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #a9cce3;
+            margin: 0 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="blog-post">
+    <div class="post-meta">December, 2026</div>
+    <h3>Probability Theory: Questions I Wrote as an Undergraduate</h3>
+    <p>As an undergrad in 2020 - during the pandemic and before ChatGPT - I took a course <a href="https://web.iitd.ac.in/~dharmar/mtl106/main.html">MTL 106 (Introduction to Probability Theory and Stochastic Processes)</a>. 
+    As part of the course assessment, we were asked to prepare 20 questions with solutions: 10 for each part of the syllabus. Originality, difficulty, and correctness all contributed to the evaluation.
+    By then, I had begun exploring information theory, <a href="https://arxiv.org/abs/physics/0004057">the Information Bottleneck</a>, and maximum likelihood estimation (MLE), which offer both practical tools and theoretical perspectives on deep learning.
+    I was also exploring linear algebra and signal processing. These interests came together in the questions I prepared. Later, a machine-learning course taught 
+    by <a href="https://prathosh.in/index.html">Prof. Prathosh AP</a> helped me connect some of these intuitions to more rigorous, measure-theoretic ideas. 
+    This post revisits a few of those questions and reflects on how they relate to the way I think about research today.</p>
+    <p>If you would like to see the entire list of 20 questions and their respective solutions, see <a href="https://cankish.github.io/mtl_assignment1.html" target="_blank" rel="noopener noreferrer">Assignment 1</a> and <a href="https://cankish.github.io/mtl_assignment2.html" target="_blank" rel="noopener noreferrer">Assignment 2</a>.
+    Some notation is taken from the course material, so parts of my write-up may not be entirely self-contained. If you would like to test your understanding of 
+    probability, try solving a few of these questions. I hope they show how seemingly simple questions can lead to elegant mathematical formulations. 
+    I also apologise for any ambiguity - I wrote these questions with only an elementary understanding of the subject, and I now recognise that some of them need 
+    more precise assumptions.
+    </p>
+
+    <h4 style="margin: 20px 0 10px 0; color: var(--primary-color);">Assignment 1 - Question 2: Breaking Down Entropy</h4>
+<div style="background: var(--bg-secondary); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+    Imagine four machines, each generating a sequence of letters $A,B,C,D$ one after the other, independently of its previous letters and independently of the other machines.
+    The probabilities of generating the next letter are given below for each machine. 
+    Decoding a machine means finding the last letter it has generated at that point in time by asking only yes/no questions about one or more letters at a time 
+    (e.g., "Is the generated letter $A$?" or "Is the generated letter $A$ or $B$?"); the machine answers yes or no. Asking a sufficient number of questions 
+    will eventually decode the machine, but the total number of questions for each machine may vary with the probabilities of generating the letters and with the 
+    strategy of asking the questions. Suppose each question/answer takes 1 minute. Find the machines that would take the longest and the shortest time to decode on 
+    "average", given that you follow the best strategy to decode on "average".
+
+    <div style="text-align: center;">
+  <table style="margin: 0 auto; border-collapse: collapse; font-family: sans-serif;">
+    <thead>
+      <tr style="border-top: 2px solid black; border-bottom: 1px solid black;">
+        <th style="text-align: left; padding: 6px 12px;"></th>
+        <th style="text-align: center; padding: 6px 12px;"><em>P</em>(<em>A</em>)</th>
+        <th style="text-align: center; padding: 6px 12px;"><em>P</em>(<em>B</em>)</th>
+        <th style="text-align: center; padding: 6px 12px;"><em>P</em>(<em>C</em>)</th>
+        <th style="text-align: center; padding: 6px 12px;"><em>P</em>(<em>D</em>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left; padding: 6px 12px;">Machine 1</td>
+        <td style="text-align: center; padding: 6px 12px;">0.3</td>
+        <td style="text-align: center; padding: 6px 12px;">0.3</td>
+        <td style="text-align: center; padding: 6px 12px;">0.2</td>
+        <td style="text-align: center; padding: 6px 12px;">0.2</td>
+      </tr>
+      <tr>
+        <td style="text-align: left; padding: 6px 12px;">Machine 2</td>
+        <td style="text-align: center; padding: 6px 12px;">0.25</td>
+        <td style="text-align: center; padding: 6px 12px;">0.25</td>
+        <td style="text-align: center; padding: 6px 12px;">0.25</td>
+        <td style="text-align: center; padding: 6px 12px;">0.25</td>
+      </tr>
+      <tr>
+        <td style="text-align: left; padding: 6px 12px;">Machine 3</td>
+        <td style="text-align: center; padding: 6px 12px;">0.5</td>
+        <td style="text-align: center; padding: 6px 12px;">0.25</td>
+        <td style="text-align: center; padding: 6px 12px;">0.125</td>
+        <td style="text-align: center; padding: 6px 12px;">0.125</td>
+      </tr>
+      <tr style="border-bottom: 2px solid black;">
+        <td style="text-align: left; padding: 6px 12px;">Machine 4</td>
+        <td style="text-align: center; padding: 6px 12px;">0.4</td>
+        <td style="text-align: center; padding: 6px 12px;">0.3</td>
+        <td style="text-align: center; padding: 6px 12px;">0.2</td>
+        <td style="text-align: center; padding: 6px 12px;">0.1</td>
+      </tr>
+    </tbody>
+  </table>
+    </div>
+</div>
+<p>This question may be particularly illuminating provided I succeed in conveying the message.
+"Shannon Entropy is a measure of uncertainty of a distribution" - This interpretation just rewords entropy to uncertainty; let's unpack this.
+In a nutshell, Shannon Entropy (at least for the discrete case) is a measure of variability - that is - if you toss a fair coin 100 times, you are expected to see more variability of outcomes
+than tossing a highly biased coin which produces a skewed outcome more, say Heads, thus decreasing variability or equivalently entropy. This measure is not exactly equal to variance of a random variable,
+which is also in some sense a measure of "variability". For instance, for a fair coin toss, a random variable defined as X(Heads) = 0 and X(Tails) = 100 has a large variance, but variability of Heads or Tails 
+outcomes is inherent to the probability space and is described precisely by Shannon Entropy. For the continuous case, the story is a bit tricky since you then deal with density functions and not necessarily probabilities, for which we have a 
+notion of Differential Entropy. It behaves differently from discrete entropy in that it can be negative and depends on the coordinate scale. I learned this interpretation much later, and my first intuition was 
+Shannon Entropy measures the expected depth of the binary tree of decision questions to be conclusive of precisely what outcome of 
+the sample space generates my observation, provided I ask the most optimal set of questions. This is like saying you solve a maze/sudoku on the first try without ever backtracking or doing an exhaustive search.
+Hence, the function log appears as it converts (lower bounds) a_set_of_some_size_S to optimal (shortest bit sequence) number of bits (-log(S), negation because we want to represent lack of information with a larger set that I am uncertain about).
+You may find $H(P) = \sum_{i}-P(i)\log(P(i))$ is the only continuous, monotonic and additive measure of such variability up to some positive scaling. Making sense of physical reality thus seems within reach.</p>
+
+
+<h4 style="margin: 20px 0 10px 0; color: var(--primary-color);">Assignment 1 - Question 4: Diagnosing an Ill-posed Problem</h4>
+<div style="background: var(--bg-secondary); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+You are watching a drunk person walking on a road, taking left and right steps successively and alternately. 
+The data points for the left and right steps are recorded; the $L$ and $R$ step sizes are not necessarily independent. Find a rough approximation of the pdf of 
+the total distance covered in $m$ $L$ steps and $n$ $R$ steps, starting from $L$ ($0\le L\le 1$ unit and $0\le R\le 1$ unit).
+
+For simplicity of calculation we assume $m=n=1$.
+
+</div>
+
+<p>With the caveat that the following is merely an intuition and opens more questions than it answers (for example, see Kolmogorov Complexity), we continue the story of 
+-log(S) converting a set of size S, for which we are uncertain about which precise element of the set explains my observations, to bits. 
+If you have two events (set of outcomes) $E_1$ and $E_2$, each with a shortest sequence of questions to be conclusive of that outcome that explains observing the event respectively, assume each question is of the form "Does the event satisfy $x$?", where $x$ is a property or proposition.
+And if asking a certain (optimal) question about one event doesn't reveal any information
+about another event, then SmallestNumberOfBits($E_1$ and $E_2$) = SmallestNumberOfBits($E_1$) + SmallestNumberOfBits($E_2$), i.e., log(Size($E_1$ and $E_2$)) = log(Size($E_1$)) + log(Size($E_2$)) = log(Size($E_1$) $\cdot$ Size($E_2$)). Now, a crucial fact: probability measure
+is nothing but this measure of Size (a generalisation of a notion of length and volume) on these sets/events. So, we arrive at $\mathbb{P}(E_1 \cap E_2)$ = $\mathbb{P}(E_1) \cdot \mathbb{P}(E_2)$ when two events are independent; counterintuitively, $E_1 \cap E_2 = \phi$ is not a measure of independence and events may be independent even when $E_1 \subset E_2$ (for example, when $\mathbb{P}(E_1) = 0$ or $\mathbb{P}(E_2) = 1$). 
+Note that independence is a property of the entire Probability space, $(\Omega, \mathcal{F}, \mathbb{P})$, <b>including</b> the probability measure $\mathbb{P}$.
+Independence of two random variables $X$ and $Y$ can be extended in a similar way, where we can say $X$ and $Y$ are independent if their joint CDF satisfies $F_{XY}(x, y) = F_X(x) \cdot F_Y(y), \; \forall x, y \in \mathbb{R}$,
+which translates to that the events that map to Borel sets $(-\infty, x]$ and $(-\infty, y]$ must be independent in the sense described above. In particular, if for any two events SmallestNumberOfBits($E_1$ and $E_2$) &lt; SmallestNumberOfBits($E_1$) + SmallestNumberOfBits($E_2$), we get non-trivial joint distributions of this probability measure.
+Now consider the following bit sequences for two different events, which are effectively yes/no (1/0) answers to an optimal set of questions you ask to be conclusive of the precise outcomes that explain your data over each event separately: 1, <span style="color: red;">0</span>, 0, 1 and 1, <span style="color:red;">0</span>, 1, 0. Note that Question 1 for the first event and Question 1 for the second event yield the same answer 1 (yes), but 
+that doesn't mean Question 1 of both these events has any "information glue" that connects them in the physical world; hence, these two bits don't count as one, more so if you swap both these first questions and try to get an answer for these two events that may not reveal anything about these events optimally (shortest sequence of questions), hence may not be a set of optimal sequences of questions. 
+While the second bit (red) is the same answer (0/No) to the same question for these events (the same question appears in the set of optimal sequences of questions for both events) and acts as an information glue between these events. Now, a possible surprise - even when the answer (yes/no) to the same question is different, the events won't be independent provided the set of optimal questions for the two intersect.
+The key takeaway is: there has to be an "information glue" much like that exists statistically in 1) a description of a cat and that of 2) an image of a cat, measured not by overlap of bit sequences but overlap of optimal questions that are jointly revealing; knowing which questions is not important, just the condition SmallestNumberOfBits($E_1$ and $E_2$) &lt; SmallestNumberOfBits($E_1$) + SmallestNumberOfBits($E_2$) needs to hold.</p>
+
+<p>With this we can argue that statistical methods rely on this "information glue" assumption, which seems to actually work because this regularity actually exists in the data sampled from the real world.
+Now the question is: can you say an "information glue" exists between two completely different observations (real-valued random variables) X and Y that may or may not be independent? This is what in essence the above question I prepared in 2020 tries to answer. Given two distributions p(x) and p(y), can you possibly estimate p(x, y)? With no assumptions there is nothing that connects the two marginals,
+and in fact you can't infer anything about p(x, y) statistically. Many different joint distributions can have the same marginals, so additional assumptions or paired samples are needed.</p>
+
+<p>This feels ancient now, but an important work I found much later than 2020 that essentially talks about this ill-posed problem is that of <a href="https://arxiv.org/pdf/1703.00848" target="_blank" rel="noopener noreferrer">Unsupervised Image-to-Image Translation Networks</a>.
+This approach makes the shared latent space assumption to enforce some information glue that may or may not exist in the real data. The viewpoint we discussed is a local view, and a global view of this "information glue" between two random variables can be estimated (hard for high-dimensional random variables) provided you have samples from the joint density and is called <b>Mutual Information</b>; see <a href="https://arxiv.org/pdf/1801.04062" target="_blank" rel="noopener noreferrer">MINE</a>.
+Estimating Mutual Information may not be directly useful; however, maximising lower/upper-bounds on Mutual Information between, say, embeddings of text and image of the same semantic object is what most recent advances exploit. I would have never come up with applications so important and useful just from formulating this question on my own, but it allowed me to
+understand how powerful probability theory is at modeling ambiguous and hard problems only later when I explored Image-to-Image translation, CLIP, and Contrastive Learning.</p>
+
+
+<h4 style="margin: 20px 0 10px 0; color: var(--primary-color);">Assignment 1 - Question 6: Expect Vectors in Expectation</h4>
+<div style="background: var(--bg-secondary); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+Consider a random vector $\mathbf{X}=(X_1,X_2,X_3)$ sampled from a distribution with mgf $(1+e^{t})/2$ (assume the components are independent, each with this mgf). 
+A weighted dimensionality-reduction matrix $W$ ($2\times 3$), followed by an exponential map (elementwise exponentiation of the result), converts $\mathbf{X}$ to 
+$\mathbf{Y}$ of dimension 2. The weights of rows 1 and 2 of $W$ are independently sampled from exponential distributions with rate parameters $a$ and $b$ respectively, and 
+then the transformations are applied. Find the range of values of $a$, if $b=2$, such that the elements of the expectation vector of $\mathbf{Y}$ are strictly 
+decreasing. (For ease of calculation, dimensions are kept low.) Find the joint pdf $f(a,b)$ if $a$ and $b$ are chosen independently from $U[2,5]$, 
+satisfying the given condition.
+</div>
+
+
+
+<p>This question was inspired by autoencoders. It explores how linear transformations and elementwise nonlinearities affect the distribution and expectation of random vectors.
+More broadly, it illustrates how matrices and vectors of different dimensions can represent transformations between random variables and help characterize their statistical properties.
+One concept I find particularly useful is the expectation of a random vector conditioned on another random vector or matrix. 
+The underlying principle is intuitive, but its implications can be subtle when applied to learned representations in Deep Learning.
+For example, suppose $Y=WX$, where both $W$ and $X$ are random. By the tower property,
+$$\mathbb E[Y]=\mathbb E[\mathbb E[Y\mid W]]$$ where expectations are with joint distributions of entries of any vector or matrix.
+Since $\mathbb E[Y\mid W]=W\mathbb E[X\mid W]$, we obtain $\mathbb E[Y]=\mathbb E[W\mathbb E[X\mid W]]$. If $W$ and $X$ are independent, this simplifies to $\mathbb E[Y]=\mathbb E[W]\mathbb E[X]$.
+However, this simplification does not generally hold when $W$ and $X$ are statistically dependent.
+This distinction can be relevant in deep learning. For example, if the randomness of the training process is included in the probabilistic model, 
+learned parameters and intermediate representations may exhibit statistical dependence. For a linear layer,
+$z_{l+1}=W_{l+1}z_l$, the tower property gives $\mathbb E[z_{l+1}]=\mathbb E\left[W_{l+1}\mathbb E[z_l\mid W_{l+1}]\right]$. Understanding such dependencies is useful when reasoning about the distributions propagated through neural network layers.</p>
+
+
+<h4 style="margin: 20px 0 10px 0; color: var(--primary-color);">Assignment 1 - Question 7: May I Approximate</h4>
+<div style="background: var(--bg-secondary); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+You are instructed to buy two strings from two different shops that sell strings of length greater than 1, considering many factors like location, size of the shop, etc.
+ The lengths bought are given by continuous random variables $X$ and $Y$ (one from each shop). Clearly, $X$ and $Y$ may not be independent. After observing the shops, 
+ you see that the lengths sold are close to the expected length of string sold by each shop. The costs of buying are $2\ln(X)$ and $4\ln(Y)$, and they are uncorrelated.
+
+The continuous random variables $X$ and $Y$, taking values greater than 1, have expectations $\mu_1,\mu_2$ and variances $\sigma_1^{2},\sigma_2^{2}$ respectively, 
+and all moments exist. Note that $X$ and $Y$ may not be i.i.d.
+
+You then divide each string in half and stretch each string segment, raised to some positive integer powers $a\ge 1$ and $b\ge 1$ respectively, to form a 
+rectangle (i.e., a rectangle of dimensions $(X/2)^{a}\times(Y/2)^{b}$). Find the expected area of the rectangle and the cost, making assumptions for suitable 
+approximations.
+</div>
+<p>This question was intended to illustrate a lesser-known (yet simple) second-order Taylor approximation method which I call Meyer's Approximation, since it appeared in Meyer, 1970,
+which under suitable regularity and small-variance assumptions states:
+<br>
+<em>Let $X$ be a random variable with mean $\mu$ and variance $\sigma^2$, where $\sigma^2$ is small. Suppose that $H$ is a twice differentiable function at $x=\mu$ and $Y = H(X)$ is a random 
+    variable such that $\mathbb{E}(Y)$ and $\mathbb{E}(Y^2)$ exist; then
+</em>
+
+$$
+    \mathbb{E}(Y) \approx H(\mu) + \frac{H^{''}(\mu)}{2}\sigma^2 
+
+$$
+$$
+    Var(Y) \approx (H^{'}(\mu))^2 \sigma^2
+$$</p>
+
+
+
+<h4 style="margin: 20px 0 10px 0; color: var(--primary-color);">Assignment 1 - Question 9: Gaussian All the Way Down</h4>
+<div style="background: var(--bg-secondary); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+You measure two types of error in a component every day, given by $X_i$ and $Y_i$, and then fix it, and the errors on the next day change such that $X_i$ and $Y_i$ 
+are i.i.d. $\forall i$ respectively, and following some sequence, converge almost surely after a long time (about a year) to $X$ and $Y$ respectively, which are normally
+ distributed as $N(1,2)$ and $N(2,1)$ respectively. However, the evaluation of a component is done differently: on a day you take the $X_i$ and $Y_i$ and multiply them 
+ to get terms with three errors in every possible way, such that the order also matters, and add them, i.e., ($XXX+XXY+YXX+\cdots$). The total error evaluation 
+ values (done independently for all other years) at the end of the year are again added for new components over 50 years, and the average is calculated. 
+ Find the probability that the average is greater than 0.
+ </div>
+<p>This question introduced me to several useful properties of Gaussian distributions. For further reading, see <a href="https://en.wikipedia.org/wiki/Normal_distribution">Wikipedia</a>:</p>
+<ul style="padding-left: 20px; font-size: 0.95rem;">
+            <li>If two jointly Gaussian random variables are uncorrelated, then they are independent.</li>
+            <li>For a finite mean and variance, the Gaussian distribution has the highest entropy of all distributions over reals.</li>
+            <li>See the Reproductive Property of Gaussians and the Central Limit Theorem.</li>
+</ul>
+
+
+
+
+<h4 style="margin: 20px 0 10px 0; color: var(--primary-color);">Assignment 1 - Question 10: The Bounding Trick</h4>
+<div style="background: var(--bg-secondary); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+        You are throwing a ball from a fixed point (the origin) $n\,(>1)$ times along a straight line, such that the position of the ball is
+ normally distributed (zero-mean) with variance $1/\ln(n)$; independence should not be assumed. Find $n$ such that the probability that the maximum
+  distance of the ball from the origin is greater than 3 is upper bounded by 0.5.
+
+    </div>
+    <p>This question was inspired by an amazing online lecture by <a href="https://www.shakirm.com">Shakir Mohamed</a> on ELBO. 
+    It illustrates that useful bounds can reveal structure even when individual observations are random. I did not invent the inequalities 
+    used to solve it; the exercise was in recognising how to apply them. During my master's, I studied these techniques more formally in a Theoretical Machine 
+    Learning course. For an ML-oriented introduction, I recommend <em>Understanding Machine Learning: From Theory to Algorithms by Shai Shalev-Shwartz and Shai Ben-David</em>.</p>
+
+
+<h4 style="margin: 20px 0 10px 0; color: var(--primary-color);">Assignment 2 - Question 5: Inspecting the Bottleneck</h4>
+<div style="background: var(--bg-secondary); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+
+    Consider an artificial neural network (ANN) with an input layer and three hidden layers; the output layer is not under consideration for this problem. 
+    You feed in the input carrying some information $I_0$, and each layer transforms the input data and changes the information content of the output (say $I_0'$). 
+    Firstly, is an ANN a Markov chain? Mention the reasons, the type of Markov chain, and specify the states.
+
+Now suppose you are a researcher and you allow the layers to communicate or form recurrent connections (i.e., layer $L-1$ can receive input from layer $L$ or 
+any other layer). You know that the goal of an ANN is to minimize the information content at the last layer, which is later used by the output layer 
+(not under consideration) for classification. Suppose that after training the first version (without recurrent connections) you obtain weights such that the 
+first hidden layer retains $1/2$ of the information content of its input (not necessarily the initial input data), the second layer retains $1/3$ of its input 
+and the third layer retains $1/4$; i.e., if the input has $I_0$ information, the first, second and third hidden layers have $I_0/2$, $I_0/(2\cdot3)$ and 
+$I_0/(2\cdot3\cdot4)$ information respectively.
+
+Now, if recurrent connections are allowed, then from the given one-step transition matrix (below) find the state for the initial input ($I_0$) and the final state 
+($\alpha I_0$, $\alpha &lt; 1 $) to be used by the classifier layer after three steps of transition (the first version also uses three steps, so a comparison is possible), 
+modifying the information content $I_0$ for maximum performance with the given resources and no more training/updates. Compare the two versions.
+$$P=\begin{bmatrix}0.25&amp;0.5&amp;0.25\\0.2&amp;0.2&amp;0.6\\0.3&amp;0.4&amp;0.3\end{bmatrix}$$
+</div>
+
+<p>I now see that this problem is ambiguous and its information-theoretic assumptions are not sufficiently defined. 
+In particular, "information content" is not a scalar state that automatically decreases by a fixed fraction at each layer, and classification 
+does not generally aim to minimise information indiscriminately—it aims to retain task-relevant information. I would formulate the problem differently today.
+
+However, the trick that maybe useful to learn here is to reduce combinatorial calculations to few matrix multiplications.</p>
+
+    
+    <div class="upvote-container" style="margin: 20px 0;">
+    <div 
+        data-lyket-type="updown" 
+        data-lyket-namespace="academic-blog" 
+        data-lyket-id="MTL-Assignments-Blog-2026"
+        data-lyket-template="twitter"
+    ></div>
+    <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 5px;">
+        Click to upvote this post.
+    </p>
+</div>
+
+</article>
+
+</body>
+</html>

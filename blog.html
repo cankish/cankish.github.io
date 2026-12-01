@@ -266,10 +266,25 @@
     </section>
 
     <main class="container main-grid">
+         <section class="blog-feed">
+            <article class="blog-post">
+                <div class="post-meta">December 2026</div>
+                <h3>Probability Theory: Questions I Wrote as an Undergraduate.</h3>
+                <p> 
+                    Probability theory is the science of randomness and uncertainty. For some experiments, we can't precisely predict when an event will happen, 
+                    yet we can model their probabilities because those events follow a larger statistical pattern. Computer science, physics, and AI all aim to make 
+                    accurate, efficient predictions from observed history. Under uncertainty—that is, a lack of infinite precision of the real world—that problem becomes far harder. 
+                    This blog writes down some of my intuitions about probability theory and explores how they remain relevant today.
+                </p>
+
+                <a href="blog_posts/MTL_assignment.html" class="read-more">Read Full Post &rarr;</a>
+            </article>
+        </section>
+
         <section class="blog-feed">
             <article class="blog-post">
                 <div class="post-meta">March 06, 2026</div>
-                <h3><a href="#">Nothingness makes Everything: A curious case of Empty Set</a></h3>
+                <h3>Nothingness makes Everything: A curious case of Empty Set</h3>
                 <p> </p>
 
                 <a href="blog_posts/infinite_coin_toss.html" class="read-more">Read Full Post &rarr;</a>
@@ -278,7 +293,7 @@
         <section class="blog-feed">
             <article class="blog-post">
                 <div class="post-meta">March 06, 2026</div>
-                <h3><a href="#">P vs NP: A Probabilistic Take</a></h3>
+                <h3>P vs NP: A Probabilistic Take</h3>
                 <p> Almost all deep learning relies on probability theory and information theory, and probability theory is a special case of measure theory and information can be quantified by Kolmogorov Complexity or Shannon's Entropy. An important concept that lies at the heart of Computability and Measure Theory is that of Countable and Uncountable sets(a countable set has measure zero while an uncountable set has non-zero measure on it) this reveals a deep connection between probabilities and computation. I Independently developed a measure-theoretic interpretation of P vs NP and nondeterministic algorithms in 2020–21. While self-studying measure-theoretic probability, I derived a novel connection: expected depth of optimal binary search trees over a set/event with some probability measure is quantified by log(probability_measure_on_the_event) which lower-bounds non-deterministic computation time(the log function gives the number of decisions we need to make to arrive at a correct leaf but doesn't specify how to reach(what decisions it has to make along the way) the correct leaf node this is the essence of non-deterministic algorithms which relies on a "lucky" model and always takes the right decision - present day progress says luck can't be engineered hence P != NP), and uniform measures(no structure) over subsets explain why brute force search is unavoidable for NP-hard problems. These ideas were later validated when I formally studied algorithms. </p>
 
                 <a href="blog_posts/p_np.html" class="read-more">Read Full Post &rarr;</a>
@@ -289,7 +304,7 @@
         <section class="blog-feed">
         <article class="blog-post">
             <div class="post-meta">March 06, 2026</div>
-            <h3><a href="#">Elements of Riemannian Optimization</a></h3>
+            <h3>Elements of Riemannian Optimization</h3>
             <p> Manifolds are objects that are generalisations of a concept of a space. A Riemannian Manifold is a smooth Covariant symmetric 2 - tensor field that is positive definite at each point on the manifolds. In other terms it is a manifold equipped with smoothly varying inner product at each point on the manifold. Optimization on Riemannian Manifolds have deep and immense applications. An important application is optimization over matrix manifolds </p>
             <a href="blog_posts/riemannian_opt.html" class="read-more">Read Full Post &rarr;</a>
         </article>
@@ -298,7 +313,7 @@
         <section class="blog-feed">
             <article class="blog-post">
                 <div class="post-meta">March 06, 2026</div>
-                <h3><a href="#">Optimization On Quotient Manifolds</a></h3>
+                <h3>Optimization On Quotient Manifolds</h3>
                 <p>Concept of equivalence class and relation comes up in all of mathematics and physics for instance in tensor products in quantum theory or construction of rational numbers from integers. A manifold of equivalence classes is an abstract object called a Quotient Manifold. However, often in optimization and deep learning applications either the objective function or the data or the deep architecture have certain symmetries with respect to (typically) a group action. Hence Quotient manifolds are of great interest and developing algorithms and techniques that exploit this symmetry is an active area of research. In optimization over manifolds we can construct Quotient Manifolds out of a "bigger" manifold by projecting elements of this "bigger" manifold to equivalence classes which form elements of this Quotient Manifold. Challenge is then how to perform computations on a computer to devise an (iterative) optimization algorithm on this abstarct Quotient Manifold. How to even represent elements of this space? Turns out the answer is rather simple, we make use of this "bigger" manifold to simulate optimization over this Quotient Manifold. </p>
                 <a href="blog_posts/quotient_geometry.html" class="read-more">Read Full Post &rarr;</a>
             </article>
